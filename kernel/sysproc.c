@@ -13,7 +13,7 @@ sys_exit(void)
   int n;
   argint(0, &n);
   kexit(n);
-  return 0;  // not reached
+  return 0; // not reached
 }
 
 uint64
@@ -47,15 +47,15 @@ sys_sbrk(void)
   argint(1, &t);
   addr = myproc()->sz;
 
-  if(t == SBRK_EAGER || n < 0) {
-    if(growproc(n) < 0) {
+  if (t == SBRK_EAGER || n < 0) {
+    if (growproc(n) < 0) {
       return -1;
     }
   } else {
     // Lazily allocate memory for this process: increase its memory
     // size but don't allocate memory. If the processes uses the
     // memory, vmfault() will allocate it.
-    if(addr + n < addr)
+    if (addr + n < addr)
       return -1;
     myproc()->sz += n;
   }
@@ -69,12 +69,12 @@ sys_pause(void)
   uint ticks0;
 
   argint(0, &n);
-  if(n < 0)
+  if (n < 0)
     n = 0;
   acquire(&tickslock);
   ticks0 = ticks;
-  while(ticks - ticks0 < n){
-    if(killed(myproc())){
+  while (ticks - ticks0 < n) {
+    if (killed(myproc())) {
       release(&tickslock);
       return -1;
     }
@@ -104,4 +104,18 @@ sys_uptime(void)
   xticks = ticks;
   release(&tickslock);
   return xticks;
+}
+
+// sets the bits of syscalls to ignore for the process
+uint64
+sys_interpose(void)
+{
+  int new_mask;
+  struct proc *p = myproc();
+
+  // no need to acquire any sort of lock, since the process mask is a private state
+  argint(0, &new_mask);
+  p->proc_syscall_mask = new_mask;
+
+  return argstr(1, p->proc_syscall_allow_path, MAXPATH) > 0 ? 0 : -1;
 }
