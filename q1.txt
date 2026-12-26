@@ -1,0 +1,7 @@
+pgtbltest
+- 0x5B - PTE_V | PTE_R | PTE_X | PTE_U (text)
+- 0x17 - PTE_V | PTE_R | PTE_W | PTE_U (data)
+- 0x07 - PTE_V | PTE_R | PTE_W (stack guard)
+- 0xD7 - PTE_V | PTE_R | PTE_W | PTE_U (heap)
+- 0xC7 - PTE_V | PTE_R | PTE_W (trapframe)
+- 0x4B - PTE_V | PTE_R | PTE_X (trampoline page)
