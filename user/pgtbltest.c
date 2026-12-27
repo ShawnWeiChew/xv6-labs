@@ -100,6 +100,7 @@ supercheck(char *end)
   for (; a < s; a += PGSIZE) {
     pte_t pte = (pte_t) pgpte((void *) a);
     if (pte == 0) {
+      printf("no pte at all :(\n");
       err("no pte");
     }
   }
@@ -141,6 +142,7 @@ superpg_fork()
 
   // check if parent has super pages
   supercheck(end);
+  printf("Passed the pgtbl allocation");
   if((pid = fork()) < 0) {
     err("fork");
   } else if(pid == 0) {
